@@ -1,4 +1,4 @@
-// Same-origin by default: Next.js rewrites /api/* to the backend (see next.config.ts), which keeps
+// Same-origin by default: Next.js rewrites /api/* to the backend (see next.config.mjs), which keeps
 // the refresh cookie first-party. Set NEXT_PUBLIC_API_URL to an absolute URL only when the
 // frontend and backend share a site (e.g. localhost:3000 and localhost:5000).
 const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api';

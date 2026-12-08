@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "node init && next dev",
-    "build": "node init && next build",
+    "build": "node init && next build --webpack",
     "start": "node init && next start",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
