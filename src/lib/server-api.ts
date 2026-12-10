@@ -1,5 +1,10 @@
 // Server components only: talks to the backend directly (no browser, no cookies, public data only).
-const API_ORIGIN = (process.env.API_PROXY_TARGET || 'http://localhost:5000').replace(/\/+$/, '');
+// Without API_PROXY_TARGET, use the backend the browser is told to call (when that is a full URL).
+const publicApi = process.env.NEXT_PUBLIC_API_URL;
+const API_ORIGIN = (
+  process.env.API_PROXY_TARGET ||
+  (publicApi?.startsWith('http') ? new URL(publicApi).origin : 'http://localhost:5000')
+).replace(/\/+$/, '');
 
 export class PublicApiError extends Error {
   constructor(public readonly status: number) {

@@ -16,6 +16,7 @@ import {
 import { ProductProcess } from '@/components/home/product-process';
 import { TestimonialSlider } from '@/components/home/premium-sections';
 import { MarketingShell } from '@/components/layout/marketing-shell';
+import { ProductShowcase } from '@/components/products/product-showcase';
 
 /**
  * In the order of the client's brief: slider, about, manufacturing strength, sourcing strength,
@@ -36,6 +37,7 @@ export default function HomePage() {
       {/* <ManufacturingPartners /> */}
       {/* <CertificationStrip /> */}
       <ProductionTeaser />
+      <ProductShowcase />
       <Clients />
       {/* <TestimonialSlider /> */}
     </MarketingShell>
