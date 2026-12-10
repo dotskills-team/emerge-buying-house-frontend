@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArrowRight, CheckCircle2, Pill } from 'lucide-react';
 import { MarketingShell } from '@/components/layout/marketing-shell';
+import { ProductShowcase } from '@/components/products/product-showcase';
 import { MetricsBand } from '@/components/site/blocks';
 import { PageHero } from '@/components/site/page-hero';
 import { Reveal } from '@/components/site/reveal';
@@ -106,6 +107,8 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           </ul>
         </Container>
       </section>
+
+      {industry.slug === 'textile' && <ProductShowcase />}
 
       {/*
       <section className="bg-surface border-border border-t py-16 sm:py-20">
