@@ -1,5 +1,4 @@
 import {
-  FolderTree,
   History,
   Bot,
   Inbox,
@@ -7,8 +6,6 @@ import {
   LayoutDashboard,
   Newspaper,
   Package,
-  Tags,
-  UserCircle,
   Users,
   type LucideIcon,
 } from 'lucide-react';
@@ -31,7 +28,7 @@ export interface NavGroup {
 
 export const DASHBOARD_NAV: NavGroup[] = [
   {
-    label: 'Workspace',
+    label: 'Content',
     items: [
       { href: '/dashboard', label: 'Overview', icon: LayoutDashboard },
       {
@@ -42,10 +39,10 @@ export const DASHBOARD_NAV: NavGroup[] = [
         badge: 'newInquiries',
       },
       {
-        href: '/dashboard/chatbot',
-        label: 'Chatbot',
-        icon: Bot,
-        anyOf: ['chatbot.manage'],
+        href: '/dashboard/products',
+        label: 'Products',
+        icon: Package,
+        anyOf: ['products.read', 'products.manage'],
       },
       {
         href: '/dashboard/blog',
@@ -53,33 +50,11 @@ export const DASHBOARD_NAV: NavGroup[] = [
         icon: Newspaper,
         anyOf: ['posts.read', 'posts.create'],
       },
-      {
-        href: '/dashboard/blog/categories',
-        label: 'Blog categories',
-        icon: FolderTree,
-        anyOf: ['categories.manage'],
-      },
+      { href: '/dashboard/chatbot', label: 'Chatbot', icon: Bot, anyOf: ['chatbot.manage'] },
     ],
   },
   {
-    label: 'Catalogue',
-    items: [
-      {
-        href: '/dashboard/products',
-        label: 'Products',
-        icon: Package,
-        anyOf: ['products.read', 'products.manage'],
-      },
-      {
-        href: '/dashboard/products/categories',
-        label: 'Product categories',
-        icon: Tags,
-        anyOf: ['products.categories'],
-      },
-    ],
-  },
-  {
-    label: 'Administration',
+    label: 'Settings',
     items: [
       { href: '/dashboard/users', label: 'Users', icon: Users, anyOf: ['users.read'] },
       {
@@ -89,12 +64,6 @@ export const DASHBOARD_NAV: NavGroup[] = [
         anyOf: ['roles.read'],
       },
       { href: '/dashboard/audit', label: 'Audit log', icon: History, anyOf: ['audit.read'] },
-    ],
-  },
-  {
-    label: 'Account',
-    items: [
-      { href: '/dashboard/profile', label: 'Profile', icon: UserCircle, anyOf: ['profile.read'] },
     ],
   },
 ];
@@ -111,7 +80,13 @@ export interface Crumb {
   label: string;
 }
 
-const NAV_LABELS = new Map(DASHBOARD_NAV.flatMap((g) => g.items.map((i) => [i.href, i.label])));
+const NAV_LABELS = new Map([
+  ...DASHBOARD_NAV.flatMap((g) => g.items.map((i) => [i.href, i.label] as const)),
+  // Pages reached from inside another page rather than from the sidebar.
+  ['/dashboard/blog/categories', 'Blog categories'],
+  ['/dashboard/products/categories', 'Product categories'],
+  ['/dashboard/profile', 'Profile'],
+]);
 
 /** Labels for pages that are not in the sidebar: creation pages and record detail pages. */
 const LEAF_LABELS: Record<string, { create: string; detail: string }> = {

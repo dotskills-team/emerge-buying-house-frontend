@@ -105,7 +105,7 @@ export function ProductProcess() {
         </div>
 
         {/* Rail: a track with a gold line that fills as the stages advance. */}
-        <div className="-mx-(--page-gutter) mt-14 overflow-x-auto px-(--page-gutter) pb-4 [scrollbar-width:none] lg:mx-0 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
+        <div className="-mx-(--page-gutter) mt-10 overflow-x-auto px-(--page-gutter) pt-4 pb-4 [scrollbar-width:none] lg:mx-0 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
           <div className="relative min-w-max lg:min-w-0">
             <span aria-hidden className="absolute inset-x-6 top-7 h-px bg-white/15" />
             <span

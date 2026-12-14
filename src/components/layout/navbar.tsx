@@ -1,6 +1,6 @@
 'use client';
 
-import Image, { type StaticImageData } from 'next/image';
+import { type StaticImageData } from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -12,8 +12,6 @@ import {
   ChevronDown,
   FileText,
   Cpu,
-  HeartHandshake,
-  Leaf,
   Mail,
   Menu,
   Phone,
@@ -21,7 +19,6 @@ import {
   Shirt,
   ShoppingBag,
   Factory,
-  Handshake,
   X,
   type LucideIcon,
   Layers,
@@ -123,7 +120,6 @@ function DesktopDropdown({
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pointerType = useRef<string | null>(null);
   const id = `menu-${entry.label.toLowerCase().replace(/\W+/g, '-')}`;
-  const feature = FEATURES[entry.label];
   const children = entry.children ?? [];
 
   // The panel is centred under its item; near a screen edge (e.g. "Company", the first item, on a

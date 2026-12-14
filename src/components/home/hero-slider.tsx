@@ -6,7 +6,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Pause, Play } from 'lucide-react';
 import { Container } from '@/components/ui/container';
-import { IMG } from '@/content/images';
 import banner3 from '@/assets/banner/pexels-equalstock-31112178.jpg';
 import banner2 from '@/assets/banner/pexels-equalstock-31112181.jpg';
 import banner1 from '@/assets/banner/pexels-equalstock-31251591.jpg';

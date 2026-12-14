@@ -42,6 +42,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     // The theme script sets data-theme on <html> before React loads, hence suppressHydrationWarning.
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${interTight.variable} ${bengali.variable}`}
       suppressHydrationWarning
     >
