@@ -1,14 +1,15 @@
-import type { NextConfig } from 'next';
-
 // The browser only talks to this site's own /api/*. Next.js forwards those requests to the backend,
 // so the refresh-token cookie is first-party (works even when the two apps live on different domains).
 // Server components also use this origin to read public blog data.
-const API_PROXY_TARGET = (process.env.API_PROXY_TARGET || 'http://localhost:5000').replace(
-  /\/+$/,
-  '',
-);
+// Without API_PROXY_TARGET, use the backend named in NEXT_PUBLIC_API_URL (when that is a full URL).
+const publicApi = process.env.NEXT_PUBLIC_API_URL;
+const API_PROXY_TARGET = (
+  process.env.API_PROXY_TARGET ||
+  (publicApi?.startsWith('http') ? new URL(publicApi).origin : 'http://localhost:5000')
+).replace(/\/+$/, '');
 
-const nextConfig: NextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   // The dev-only "N" badge sat on top of the dashboard's collapse/expand button.

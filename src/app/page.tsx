@@ -13,6 +13,7 @@ import {
 } from '@/components/home/home-sections';
 import { ProductProcess } from '@/components/home/product-process';
 import { MarketingShell } from '@/components/layout/marketing-shell';
+import { ProductShowcase } from '@/components/products/product-showcase';
 
 /**
  * In the order of the client's brief: slider, about, manufacturing strength, sourcing strength,
@@ -31,6 +32,7 @@ export default function HomePage() {
       <SourcingStrength />
       <ProductProcess />
       <ProductionTeaser />
+      <ProductShowcase />
       <Clients />
     </MarketingShell>
   );
